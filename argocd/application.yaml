@@ -8,7 +8,7 @@ metadata:
 spec:
   project: my-api-project # ชื่อโปรเจคที่ Application นี้สังกัด
   source:
-    repoURL: https://github.com/your-org/my-api # URL ของ Git repository
+    repoURL: https://github.com/K8S-Workshop-SRRU/nodejs-express-kube-argocd # URL ของ Git repository
     targetRevision: HEAD # ระบุ branch หรือ commit ที่ต้องการใช้ (HEAD หมายถึง branch ล่าสุด)
     path: k8s # เส้นทางของไฟล์ manifest ใน repository
   destination:

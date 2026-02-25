@@ -6,7 +6,7 @@ metadata:
 spec:
   description: My API Project # คำอธิบายของโปรเจค
   sourceRepos:
-    - 'https://github.com/your-org/my-api' # รายการ Git repository ที่อนุญาต
+    - 'https://github.com/K8S-Workshop-SRRU/nodejs-express-kube-argocd' # รายการ Git repository ที่อนุญาต
   destinations:
     - namespace: my-api # Namespace ที่อนุญาตให้ deploy
       server: https://kubernetes.default.svc # Cluster ที่อนุญาตให้ deploy
@@ -24,3 +24,5 @@ spec:
       kind: Secret
     - group: networking.k8s.io
       kind: Ingress
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
