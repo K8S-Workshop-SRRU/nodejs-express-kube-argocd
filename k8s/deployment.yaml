@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: my-api # ชื่อ container
-          image: your-registry/my-api:latest # ชื่อ image และ tag
+          image: kosinrecon/node-api:latest # ชื่อ image และ tag
           imagePullPolicy: Always # ดึง image ใหม่เสมอ
           ports:
             - containerPort: 3000 # พอร์ตที่ container เปิดใช้งาน

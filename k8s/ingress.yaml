@@ -8,7 +8,7 @@ metadata:
 spec:
   ingressClassName: nginx # ระบุ ingress class ที่ใช้
   rules:
-    - host: api.local # โดเมนที่ Ingress ใช้
+    - host: node-api.local # โดเมนที่ Ingress ใช้
       http:
         paths:
           - path: / # เส้นทางที่ตรงกัน

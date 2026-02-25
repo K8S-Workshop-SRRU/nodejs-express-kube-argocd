@@ -9,7 +9,7 @@ spec:
       namespace: my-api # Namespace ของ Gateway
       sectionName: https # ส่วนของ Gateway ที่ใช้
   hostnames:
-    - api.example.com # โดเมนที่ HTTPRoute ใช้
+    - node-api.local # โดเมนที่ HTTPRoute ใช้
   rules:
     - matches:
         - path:
