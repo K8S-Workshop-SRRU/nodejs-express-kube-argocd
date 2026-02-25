@@ -1,0 +1,13 @@
+apiVersion: v1 # ระบุ API version ของ ConfigMap
+kind: ConfigMap # กำหนดชนิดของ resource เป็น ConfigMap
+metadata:
+  name: my-api-config # ชื่อของ ConfigMap
+  namespace: my-api # Namespace ที่ ConfigMap อยู่
+  
+data:
+  NODE_ENV: "production" # กำหนดค่า environment variable NODE_ENV
+  PORT: "3000" # กำหนดค่า port ที่แอปพลิเคชันจะใช้
+  DB_HOST: "postgres-service" # ชื่อ host ของฐานข้อมูล
+  DB_PORT: "5432" # พอร์ตของฐานข้อมูล
+  DB_NAME: "mydb" # ชื่อฐานข้อมูล
+  API_PREFIX: "/api/v1" # Prefix สำหรับ API

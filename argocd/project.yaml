@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1 # ระบุ API version ของ ArgoCD AppProject
+kind: AppProject # กำหนดชนิดของ resource เป็น AppProject
+metadata:
+  name: my-api-project # ชื่อของโปรเจค
+  namespace: argocd # Namespace ที่ใช้สำหรับ ArgoCD
+spec:
+  description: My API Project # คำอธิบายของโปรเจค
+  sourceRepos:
+    - 'https://github.com/your-org/my-api' # รายการ Git repository ที่อนุญาต
+  destinations:
+    - namespace: my-api # Namespace ที่อนุญาตให้ deploy
+      server: https://kubernetes.default.svc # Cluster ที่อนุญาตให้ deploy
+  clusterResourceWhitelist:
+    - group: '' # อนุญาตให้จัดการ resource ใน cluster
+      kind: Namespace # ชนิดของ resource ที่อนุญาต
+  namespaceResourceWhitelist:
+    - group: 'apps' # อนุญาตให้จัดการ resource ใน namespace
+      kind: Deployment # ชนิดของ resource ที่อนุญาต
+    - group: ''
+      kind: Service
+    - group: ''
+      kind: ConfigMap
+    - group: ''
+      kind: Secret
+    - group: networking.k8s.io
+      kind: Ingress

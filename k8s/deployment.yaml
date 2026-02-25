@@ -1,0 +1,50 @@
+apiVersion: apps/v1 # ระบุ API version ของ Deployment
+kind: Deployment # กำหนดชนิดของ resource เป็น Deployment
+metadata:
+  name: my-api # ชื่อของ Deployment
+  namespace: my-api # Namespace ที่ Deployment อยู่
+  labels:
+    app: my-api # Label ของ Deployment
+spec:
+  replicas: 2 # จำนวน replica ของ pod
+  selector:
+    matchLabels:
+      app: my-api # เลือก pod ที่มี label ตรงกัน
+  strategy:
+    type: RollingUpdate # ใช้กลยุทธ์ RollingUpdate
+    rollingUpdate:
+      maxSurge: 1 # จำนวน pod สูงสุดที่เพิ่มได้ระหว่างการอัปเดต
+      maxUnavailable: 0 # จำนวน pod สูงสุดที่ไม่พร้อมใช้งานระหว่างการอัปเดต
+  template:
+    metadata:
+      labels:
+        app: my-api # Label ของ pod
+    spec:
+      containers:
+        - name: my-api # ชื่อ container
+          image: your-registry/my-api:latest # ชื่อ image และ tag
+          imagePullPolicy: Always # ดึง image ใหม่เสมอ
+          ports:
+            - containerPort: 3000 # พอร์ตที่ container เปิดใช้งาน
+          envFrom:
+            - configMapRef:
+                name: my-api-config # อ้างอิง ConfigMap
+            - secretRef:
+                name: my-api-secret # อ้างอิง Secret
+          resources:
+            requests:
+              cpu: 100m # ขอใช้ CPU ขั้นต่ำ
+              memory: 128Mi # ขอใช้หน่วยความจำขั้นต่ำ
+            limits:
+              cpu: 500m # จำกัดการใช้ CPU สูงสุด
+              memory: 512Mi # จำกัดการใช้หน่วยความจำสูงสุด
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health # เส้นทางสำหรับ readiness probe
+              port: 3000 # พอร์ตที่ใช้ตรวจสอบ
+            initialDelaySeconds: 10 # เวลารอก่อนเริ่มตรวจสอบ
+            periodSeconds: 10 # ความถี่ในการตรวจสอบ
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health # เส้นทางสำหรับ liveness probe
+              port: 3000

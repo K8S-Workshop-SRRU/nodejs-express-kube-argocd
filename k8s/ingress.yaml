@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1 # ระบุ API version ของ Ingress
+kind: Ingress # กำหนดชนิดของ resource เป็น Ingress
+metadata:
+  name: my-api-ingress # ชื่อของ Ingress
+  namespace: my-api # Namespace ที่ Ingress อยู่
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: / # การตั้งค่า rewrite target สำหรับ NGINX
+spec:
+  ingressClassName: nginx # ระบุ ingress class ที่ใช้
+  rules:
+    - host: api.local # โดเมนที่ Ingress ใช้
+      http:
+        paths:
+          - path: / # เส้นทางที่ตรงกัน
+            pathType: Prefix # ประเภทของเส้นทาง
+            backend:
+              service:
+                name: my-api-service # อ้างอิง Service
+                port:
+                  number: 80 # พอร์ตของ Service

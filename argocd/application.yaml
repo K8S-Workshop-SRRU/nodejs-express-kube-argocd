@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1 # ระบุ API version ของ ArgoCD Application
+kind: Application # กำหนดชนิดของ resource เป็น Application
+metadata:
+  name: my-api # ชื่อของ Application
+  namespace: argocd # Namespace ที่ใช้สำหรับ ArgoCD
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io # Finalizer เพื่อจัดการ resource เมื่อถูกลบ
+spec:
+  project: my-api-project # ชื่อโปรเจคที่ Application นี้สังกัด
+  source:
+    repoURL: https://github.com/your-org/my-api # URL ของ Git repository
+    targetRevision: HEAD # ระบุ branch หรือ commit ที่ต้องการใช้ (HEAD หมายถึง branch ล่าสุด)
+    path: k8s # เส้นทางของไฟล์ manifest ใน repository
+  destination:
+    server: https://kubernetes.default.svc # ระบุ cluster ที่จะ deploy
+    namespace: my-api # Namespace ที่จะ deploy resource
+  syncPolicy:
+    automated:
+      prune: true # ลบ resource ที่ไม่ได้อยู่ใน manifest
+      selfHeal: true # ซิงค์ resource อัตโนมัติเมื่อมีการเปลี่ยนแปลง
+    syncOptions:
+      - CreateNamespace=true # สร้าง namespace อัตโนมัติถ้ายังไม่มี
+      - PrunePropagationPolicy=foreground # การลบ resource แบบ foreground
+    retry:
+      limit: 3 # จำนวนครั้งสูงสุดที่พยายาม sync ใหม่
+      backoff:
+        duration: 5s # ระยะเวลารอระหว่างการ retry
+        factor: 2 # เพิ่มระยะเวลารอเป็นสองเท่าทุกครั้ง
+        maxDuration: 3m # ระยะเวลารอสูงสุดระหว่างการ retry

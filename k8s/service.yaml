@@ -1,0 +1,13 @@
+apiVersion: v1 # ระบุ API version ของ Service
+kind: Service # กำหนดชนิดของ resource เป็น Service
+metadata:
+  name: my-api-service # ชื่อของ Service
+  namespace: my-api # Namespace ที่ Service อยู่
+spec:
+  selector:
+    app: my-api # เลือก pod ที่มี label ตรงกัน
+  ports:
+    - protocol: TCP # โปรโตคอลที่ใช้
+      port: 80 # พอร์ตที่ Service เปิดใช้งาน
+      targetPort: 3000 # พอร์ตของ container ที่ Service ชี้ไป
+  type: ClusterIP # ประเภทของ Service

@@ -1,0 +1,37 @@
+apiVersion: gateway.networking.k8s.io/v1 # ระบุ API version ของ HTTPRoute
+kind: HTTPRoute # กำหนดชนิดของ resource เป็น HTTPRoute
+metadata:
+  name: my-api-route # ชื่อของ HTTPRoute
+  namespace: my-api # Namespace ที่ HTTPRoute อยู่
+spec:
+  parentRefs:
+    - name: my-api-gateway # อ้างอิง Gateway
+      namespace: my-api # Namespace ของ Gateway
+      sectionName: https # ส่วนของ Gateway ที่ใช้
+  hostnames:
+    - api.example.com # โดเมนที่ HTTPRoute ใช้
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix # ประเภทของเส้นทาง
+            value: / # เส้นทางที่ตรงกัน
+      filters:
+        - type: RequestRedirect # ประเภทของ filter เป็นการ redirect
+          requestRedirect:
+            scheme: https # เปลี่ยนเป็น HTTPS
+            statusCode: 301 # รหัสสถานะ HTTP
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1 # เส้นทาง API
+      backendRefs:
+        - name: my-api-service # อ้างอิง Service
+          port: 80 # พอร์ตของ Service
+          weight: 100 # น้ำหนักของ backend
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /docs # เส้นทาง Swagger UI
+      backendRefs:
+        - name: my-api-service
+          port: 80
